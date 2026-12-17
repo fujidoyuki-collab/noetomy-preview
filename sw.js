@@ -1,6 +1,6 @@
-const VERSION="phase11d-rc1-editorfix2";
+const VERSION="phase11d-rc1-updatefix3";
 const HASHES={
-  "index.html": "7b3a8936f80aab15079940d402ec3ce0c745cf4776794dbfa650bf69b180694f",
+  "index.html": "96956e2f207f9736d8328f0bfe7b91b839f13cacfaaf32766807e47fc1af7ae9",
   "icon-180.png": "557827e0eab402943d3494be62f9f0645ddeebded36035385188cbdc74189512",
   "icon-192.png": "2ade8e9d66e6df5e41044c8c0754b35d4de5a707defe2c6e8510d3d87ec0c94b",
   "icon-512.png": "78ba0bb8e5ead265a83e29a3e000e5879ac7d0ede69eb5da26bffc0726d405f5",
@@ -28,3 +28,17 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.cl
 async function complete(){if(!await caches.has(CACHE))return false;const c=await caches.open(CACHE);for(const [url,hash] of urls)if(!await validHit(c,url,hash))return false;return true;}
 self.addEventListener('message',e=>{if(e.data?.type==='NOETOMY_OFFLINE_STATUS'&&e.ports[0])e.waitUntil(complete().then(ready=>e.ports[0].postMessage({version:VERSION,ready})).catch(()=>e.ports[0].postMessage({version:VERSION,ready:false})));});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);const root=new URL(self.registration.scope);if(u.origin!==root.origin)return;const key=e.request.mode==='navigate'&&(u.pathname===root.pathname||u.pathname===new URL(home).pathname)?home:u.href;if(!urls.has(key))return;e.respondWith((async()=>{const c=await caches.open(CACHE);return repair(c,key,urls.get(key),async()=>{try{for(const client of await self.clients.matchAll({type:"window"}))client.postMessage({type:"NOETOMY_CACHE_WRITE_FAILED"});}catch{}});})());});
+self.addEventListener('message',e=>{
+ if(e.data?.type!=='NOETOMY_ACTIVATE_UPDATE'||!e.ports?.[0])return;
+ const port=e.ports[0];
+ e.waitUntil((async()=>{
+  try{
+   const source=e.source,scope=self.registration.scope;
+   if(!source?.id||!source.url?.startsWith(scope)){port.postMessage({ok:false,reason:'invalid-client'});return;}
+   if(!await complete()){port.postMessage({ok:false,reason:'incomplete'});return;}
+   const windows=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>c.url.startsWith(scope)&&c.id!==source.id);
+   if(windows.length){port.postMessage({ok:false,reason:'other-clients'});return;}
+   await self.skipWaiting();port.postMessage({ok:true});
+  }catch{port.postMessage({ok:false,reason:'incomplete'});}
+ })());
+});
