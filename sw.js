@@ -1,6 +1,6 @@
-const VERSION="phase11c-manuscript-rc1";
+const VERSION="phase11d-observer-wip3-qa2";
 const HASHES={
-  "index.html": "85c01487b27e654ad4a001dc3a0493526ba86e080b37660b3dc986477f2ba73e",
+  "index.html": "b0288a8d3366fa3bfb4d26081fbc3b3a7aa0d7fe6f7ec372a7909895451852ee",
   "icon-180.png": "557827e0eab402943d3494be62f9f0645ddeebded36035385188cbdc74189512",
   "icon-192.png": "2ade8e9d66e6df5e41044c8c0754b35d4de5a707defe2c6e8510d3d87ec0c94b",
   "icon-512.png": "78ba0bb8e5ead265a83e29a3e000e5879ac7d0ede69eb5da26bffc0726d405f5",
