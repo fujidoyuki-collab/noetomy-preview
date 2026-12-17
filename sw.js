@@ -1,6 +1,6 @@
-const VERSION="phase11d-rc1-headercompact7";
+const VERSION="phase11d-rc1-launchspacing8";
 const HASHES={
-  "index.html": "9008f582df444d9ae49ac01ea411fe42bdddad7a19489e9668cebb63946ac635",
+  "index.html": "a5b12ec2c425bec1dfc9566407f1e23ec628bf39d143a6b5cb748c9e799bf7fe",
   "icon-180.png": "557827e0eab402943d3494be62f9f0645ddeebded36035385188cbdc74189512",
   "icon-192.png": "2ade8e9d66e6df5e41044c8c0754b35d4de5a707defe2c6e8510d3d87ec0c94b",
   "icon-512.png": "78ba0bb8e5ead265a83e29a3e000e5879ac7d0ede69eb5da26bffc0726d405f5",
