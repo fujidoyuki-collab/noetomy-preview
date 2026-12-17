@@ -1,6 +1,6 @@
-const VERSION="phase11d-rc1-dialogfocus6";
+const VERSION="phase11d-rc1-headercompact7";
 const HASHES={
-  "index.html": "7aaebdfc5f28645e90e5c9068be077391b8fce8cd09d71788177597887bd96f3",
+  "index.html": "9008f582df444d9ae49ac01ea411fe42bdddad7a19489e9668cebb63946ac635",
   "icon-180.png": "557827e0eab402943d3494be62f9f0645ddeebded36035385188cbdc74189512",
   "icon-192.png": "2ade8e9d66e6df5e41044c8c0754b35d4de5a707defe2c6e8510d3d87ec0c94b",
   "icon-512.png": "78ba0bb8e5ead265a83e29a3e000e5879ac7d0ede69eb5da26bffc0726d405f5",
